@@ -12,6 +12,9 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.3" }
+      # kunci debug yang sama di setiap build, agar APK baru bisa menimpa yang lama
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
       - name: Build
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
